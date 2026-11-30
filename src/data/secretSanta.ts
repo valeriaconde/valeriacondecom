@@ -83,6 +83,24 @@ export const wishLists: { name: string; gifts: { title: string; url?: string; im
         url: 'https://www.lululemon.mx/es-mx/p/mochila-cruiser-26l-actualizada/prod20005787.html?dwvar_prod20005787_color=043646',
         note: 'mochila',
       },
+      {
+        title: 'Reuzel Extreme Hold Matte Pomade',
+        url: 'https://www.reuzel.com/products/reuzel-extreme-hold-matte-pomade',
+        image: 'diego-reuzel-pomada.jpg',
+        note: 'todas las que alcancen con el presupuesto',
+      },
+      {
+        title: 'Xerjoff Torino21 Eau de Parfum, 50 ml',
+        url: 'https://fragrance-nevaeh.com/products/torino21?variant=48064034832691',
+        image: 'diego-xerjoff-torino21.jpg',
+        note: '50 ml',
+      },
+      {
+        title: 'Xerjoff Naxos Eau de Parfum, 100 ml (tester)',
+        url: 'https://fragrance-nevaeh.com/products/naxos?variant=67923256672563',
+        image: 'diego-xerjoff-naxos.jpg',
+        note: '100 ml, tester',
+      },
     ],
   },
   {
@@ -121,10 +139,50 @@ export const wishLists: { name: string; gifts: { title: string; url?: string; im
         url: 'https://www.facebook.com/share/1MfqJfgaqX/',
         image: 'oscar-boina.jpg',
       },
+      {
+        title: 'Nano Clear Watch Renewal Kit 2.0',
+        url: 'https://www.facebook.com/share/r/1ELSki8ZjE/',
+        image: 'oscar-nano-clear.jpg',
+      },
     ],
   },
-  { name: 'Antonella', gifts: [{ title: 'una inscripcion a un internado militar' }] },
-  { name: 'Alessia', gifts: [{ title: 'un libro sobre adolescencia' }] },
-  { name: 'Bertha', gifts: [{ title: 'marihuana' }] },
-  { name: 'Luis', gifts: [{ title: 'unas sesiones de terapia' }] },
+  { name: 'Antonella', gifts: [] },
+  {
+    name: 'Alessia',
+    gifts: [
+      {
+        title: 'Set de pulseras Christian Dior',
+        url: 'https://www.dior.com/en_us/fashion/products/B0961ADRCO_D23K',
+      },
+      {
+        title: 'For The Culture Crystal Hoodie, Navy Blue',
+        url: 'https://realartisticpeople.com/products/for-the-culture-crystal-hoodie-navy-blue',
+        image: 'alessia-for-the-culture-hoodie.jpg',
+      },
+      {
+        title: 'Anillo Corazón Doble Banda, Pandora',
+        url: 'https://mx.pandora.net/es/anillos/anillo-corazon-doble-banda/163100C01.html',
+      },
+      {
+        title: 'Anillo Tiara Princesa Rapunzel de Disney, Pandora',
+        url: 'https://mx.pandora.net/es/anillos/anillos-llamativos/anillo-tiara-princesa-rapunzel-de-disney/163651C01.html',
+      },
+    ],
+  },
+  { name: 'Bertha', gifts: [] },
+  {
+    name: 'Luis',
+    gifts: [
+      {
+        title: 'Conjunto pijama Tommy Hilfiger para hombre',
+        url: 'https://www.liverpool.com.mx/tienda/pdp/Conjunto-pijama-Tommy-para-hombre/1207212179',
+        image: 'luis-pijama-tommy.jpg',
+      },
+      {
+        title: 'Paquete Clásico de 3 Camisetas, Rude Men',
+        url: 'https://rudemen.shop/products/paquete-3-camisetas-cuello-redondo-1',
+        image: 'luis-rudemen-camisetas.jpg',
+      },
+    ],
+  },
 ];

@@ -49,11 +49,6 @@ export const presents: Present[] = [
     price: '$4,950,000',
   },
   {
-    title: 'Vain Saint Metal Nails 01 in Chrome',
-    url: 'https://www.vainsaint.com/products/metal-nails-01-chrome',
-    price: '$160',
-  },
-  {
     title: 'Songmont Medium Song Bag in Lucky Red',
     url: 'https://songmontofficial.com/products/medium-song-bag-lucky-red',
     image: 'songmont-medium-song-bag-lucky-red.webp',
@@ -102,6 +97,12 @@ export const presents: Present[] = [
     price: '$160',
   },
   {
+    title: 'Dyson Airstrait straightener in Ceramic Pink/Rose Gold',
+    url: 'https://www.dyson.com/hair-care/hair-straighteners/airstrait/ceramic-pink-rose-gold',
+    image: 'dyson-airstrait-pink-rose-gold.png',
+    price: '$499',
+  },
+  {
     title: 'DOYO wireless guitar controllers for Clone Hero, black & white pair',
     url: 'https://www.amazon.com/dp/B0H3V7XFFB?smid=A12DOY7DI3UZVP&psc=1',
     image: 'doyo-guitar-controller.webp',
@@ -138,6 +139,12 @@ export const presents: Present[] = [
     price: '$148',
   },
   {
+    title: 'Folkloric Forest Tarot, 2nd edition',
+    url: 'https://helloivyly.com/products/folkloric-forest-tarot-2nd-edition',
+    image: 'folkloric-forest-tarot.jpg',
+    price: '$45',
+  },
+  {
     title: 'Reservoir cell banking, a time capsule for your cells',
     url: 'https://withreservoir.com',
     image: 'reservoir.jpg',
@@ -148,6 +155,36 @@ export const presents: Present[] = [
     url: 'https://baggu.com/products/everyday-cloud-bag-cherry',
     image: 'baggu-everyday-cloud-bag-cherry.jpg',
     price: '$68',
+  },
+  {
+    title: 'HuyK Invisible Ring N0006',
+    url: 'https://huykjeweler.com/products/nh%E1%BA%ABn-tang-hinh-huyk-me-kim-hoan-n0006?variant=48425352691918',
+    image: 'huyk-invisible-ring.jpg',
+    note: 'Size 8',
+    price: '$250',
+  },
+  {
+    title: 'Aunt Shelle Small Needle Case in Green Suede',
+    url: 'https://auntshelle.com/products/small-needle-case?variant=46517070168108',
+    image: 'aunt-shelle-small-needle-case-green-suede.jpg',
+    price: '$175',
+  },
+  {
+    title: 'Vain Saint Metal Nails 01 in Chrome',
+    url: 'https://www.vainsaint.com/products/metal-nails-01-chrome',
+    price: '$160',
+  },
+  {
+    title: 'Longchamp Le Pliage Xtra XS pouch in Lime',
+    url: 'https://www.longchamp.com/us/en/products/pouch-xs-34205987M61.html',
+    image: 'longchamp-le-pliage-xtra-xs-pouch-lime.jpg',
+    price: '$316',
+  },
+  {
+    title: 'Longchamp Le Pliage Original pouch in Navy',
+    url: 'https://www.longchamp.com/us/en/products/pouch-34175089P68.html',
+    image: 'longchamp-le-pliage-original-pouch-navy.jpg',
+    price: '$120',
   },
   {
     title: 'MAM Originals Atlantis gold liquid earrings that hook around the ears',
@@ -172,12 +209,6 @@ export const presents: Present[] = [
     url: 'https://mamoriginals.com/products/statement-ring-gold-sixnfive-324',
     image: 'mam-sixnfive-ring.jpg',
     price: '$295',
-  },
-  {
-    title: 'Dyson Airstrait straightener in Ceramic Pink/Rose Gold',
-    url: 'https://www.dyson.com/hair-care/hair-straighteners/airstrait/ceramic-pink-rose-gold',
-    image: 'dyson-airstrait-pink-rose-gold.png',
-    price: '$499',
   },
   {
     title: 'MAM Originals Comet gold spiked bracelet',
@@ -226,6 +257,12 @@ export const presents: Present[] = [
     url: 'https://www.amazon.com/dp/B0FQVVYK6C?smid=ATVPDKIKX0DER&psc=1',
     image: 'audrey-hobert-whos-the-clown-vinyl.webp',
     price: '$24.98',
+  },
+  {
+    title: 'Longchamp Le Pliage Original L tote bag in Mocha',
+    url: 'https://www.longchamp.com/us/en/products/tote-bag-l-L1899089002.html',
+    image: 'longchamp-le-pliage-original-l-mocha.jpg',
+    price: '$180',
   },
   {
     title: 'RainSisters Raven Red fit and flare coat, black with red lining',
