@@ -51,6 +51,12 @@ export const wishLists: { name: string; gifts: { title: string; url?: string; im
         image: 'elias-porsche-boss-polo.jpg',
         note: 'Talla L',
       },
+      {
+        title: 'Crocs Classic Clog Lightning McQueen',
+        url: 'https://stockx.com/es-mx/crocs-classic-clog-lightning-mcqueen',
+        image: 'elias-crocs-lightning-mcqueen.jpg',
+        note: 'US 10',
+      },
     ],
   },
   {
@@ -100,6 +106,12 @@ export const wishLists: { name: string; gifts: { title: string; url?: string; im
         url: 'https://fragrance-nevaeh.com/products/naxos?variant=67923256672563',
         image: 'diego-xerjoff-naxos.jpg',
         note: '100 ml, tester',
+      },
+      {
+        title: 'Onitsuka Tiger Tokuten',
+        url: 'https://www.onitsukatiger.com/jp/en-gl/product/tokuten/1183c430_020.html',
+        image: 'diego-onitsuka-tokuten.jpg',
+        note: 'Talla 27',
       },
     ],
   },
