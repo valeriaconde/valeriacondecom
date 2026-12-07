@@ -2,8 +2,7 @@ import type { Text } from '@/i18n';
 
 /**
  * Content for the Lists, Photography and Travel pages.
- * A list's `id` is its address on the page (/lists#best-books); homepage cards in
- * src/data/homeLists.ts use it to link to the list. A list with no items yet shows
+ * A list's `id` is its address on the page (/lists#best-books). A list with no items yet shows
  * "Under construction". Titles and items can be { en: '…', es: '…' } for the Spanish site.
  */
 export type List = { id?: string; title: Text; items: Text[] };

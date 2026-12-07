@@ -3,7 +3,7 @@
 Every post is a folder in `src/content/lately/` with an `index.md` file in it.
 The folder name becomes the post's address, so `src/content/lately/lisbon-again/`
 shows up at `/lately/lisbon-again`. Posts are sorted by `date`, newest first, and
-the three newest also appear on the homepage.
+all of them appear on the homepage.
 
 The kind of post is worked out from what you put in it: a `video` makes it a video
 post, `photos` make it a photo post, a `spotify` link makes it a song, a `quote`

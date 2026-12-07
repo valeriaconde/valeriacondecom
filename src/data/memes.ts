@@ -1,7 +1,7 @@
 import type { Text } from '@/i18n';
 
 /**
- * Memes: the "Out of minutes?" card on the homepage and the page at /memes.
+ * Memes: the page at /memes.
  *
  * Each entry is a meme file or a quote (or both), shown in this order. The newest goes at the top.
  * - A meme: put the picture, GIF or video (.mp4, .webm, .mov) in src/assets/memes/ and write
@@ -13,10 +13,6 @@ import type { Text } from '@/i18n';
 export type Meme = { file?: string; alt?: Text; caption?: Text; quote?: Text; by?: string; source?: Text };
 
 export const memesText = {
-  /** The homepage card. The question mark (and ¿ in Spanish) is added in pink automatically. */
-  question: { en: 'Out of minutes', es: 'Se te acabaron los minutos' } as Text,
-  scroll: { en: 'Scroll here', es: 'Scrollea aquí' } as Text,
-  /** The page at /memes */
   title: 'Memes' as Text,
   empty: 'Nothing here yet. Check back soon.' as Text,
 };

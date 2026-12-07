@@ -19,7 +19,7 @@ const name = (p: Post) => p.data.title ?? formatDate(p.data.date, 'long');
 
 <Base title={title} description={post.data.quote ?? (excerpt(post, 150) || 'A life update from Valeria Conde.')}>
   <section class="container-x pt-28 pb-24 sm:pt-36">
-    <a href="/lately" class="group mb-10 inline-flex items-center gap-2 text-sm text-muted hover:text-rose" data-reveal="fade">
+    <a href="/#lately" class="group mb-10 inline-flex items-center gap-2 text-sm text-muted hover:text-rose" data-reveal="fade">
       <span aria-hidden="true">←</span> Lately
     </a>
     <div class="mx-auto max-w-5xl" data-reveal>

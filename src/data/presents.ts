@@ -1,3 +1,5 @@
+import type { Text } from '@/i18n';
+
 /**
  * Presents (wish list) — shown at /presents.
  *
@@ -15,25 +17,8 @@ export type Present = {
   price?: string;
 };
 
-/** Set to false to hide the presents section from the homepage when the season is over. */
-export const showPresentsOnHomepage = true;
-
-/** The three presents shown on the homepage card, left to right. Use each one's exact `title` from the list below. */
-export const homepagePresents = [
-  'iPad',
-  'Tecnifibre TFight 300S racquet',
-  'Songmont Medium Song Bag in Lucky Red',
-];
-
-/** The presents card on the homepage. The title's question marks (¿ in Spanish, and ?) are added in pink automatically. */
-export const presentsHome = {
-  title: { en: 'Wondering what to get me', es: 'No sabes qué regalarme' },
-  teaser: {
-    en: "Presents, because Christmas is coming (and so is the queen's birthday).",
-    es: 'Se viene Navidad y, más importantemente, mi cumpleaños.',
-  },
-  button: { en: 'Get ideas', es: 'Aquí hay ideas' },
-};
+/** The line above the Wish list button on the homepage photo. */
+export const wishListCaption: Text = { en: 'Wondering what to get me?', es: '¿No sabes qué regalarme?' };
 
 export const presents: Present[] = [
   {
@@ -359,5 +344,16 @@ export const presents: Present[] = [
     url: 'https://ouraring.com/store/rings/oura-ring-5/gold',
     image: 'oura-ring-5-gold.webp',
     price: '$499',
+  },
+  {
+    title: 'The Mexican Witch Lifestyle by Valeria Ruelas (book)',
+    url: 'https://www.amazon.com.mx/Mexican-Witch-Lifestyle-Brujeria-Crystal/dp/1982178140',
+    image: 'mexican-witch-lifestyle.jpg',
+    price: '$500.09 MXN',
+  },
+  {
+    title: 'Mexican Meme Cobija del Tigre (tiger blanket)',
+    url: 'https://www.etsy.com/listing/1810125282/mexican-meme-cobija-del-tigre-cobija-de',
+    price: '$59.95',
   },
 ];

@@ -1,7 +1,7 @@
 import type { Text } from '@/i18n';
 
 /**
- * Date ideas: the hand of cards on the homepage and the page at /date-ideas.
+ * Date ideas: the page at /date-ideas.
  * For dates and friend dates alike. The page lists every idea in one numbered list, split
  * into these groups in this order. A group's `id` is its address on the page (/date-ideas#lets-play).
  * Any text can be { en: '…', es: '…' } once you have the Spanish version.
@@ -10,11 +10,6 @@ export type DateIdeaGroup = { id: string; title: Text; ideas: Text[] };
 
 export const dateIdeasText = {
   title: 'Date ideas' as Text,
-  /** Homepage section */
-  intro: 'Nothing to do this weekend? Pick a card.' as Text,
-  deal: 'Deal again' as Text,
-  button: 'See all the ideas' as Text,
-  /** The page at /date-ideas */
   accent: '(and friend dates)' as Text,
   lead: "For dates, friend dates, and anyone who's bored on a Saturday." as Text,
   pick: 'Pick one for me' as Text,

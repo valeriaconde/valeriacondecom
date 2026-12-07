@@ -12,18 +12,31 @@ export const site = {
 };
 
 /** `es` is the Spanish name, shown in the menu and footer on the Spanish site. */
-export const nav: { label: string; es?: string; href: string }[] = [
-  { label: 'Lately', href: '/lately' },
+export type NavLink = { label: string; es?: string; href: string };
+
+/** The links always shown in the menu bar. */
+export const nav: NavLink[] = [
+  { label: 'Home', es: 'Inicio', href: '/' },
   { label: 'About', es: 'Sobre mí', href: '/about' },
-  // Hidden for now: to bring Code back, rename src/pages/_projects.astro to projects.astro and uncomment.
-  // { label: 'Code', href: '/projects' },
-  { label: 'Lists', es: 'Listas', href: '/lists' },
-  { label: 'Travel', href: '/travel' },
   { label: 'Wish list', href: '/presents' },
   { label: 'Contact', es: 'Contacto', href: '/contact' },
 ];
 
-/** The words that cycle through the homepage hero and marquee. */
+/** The links inside the "More" dropdown, after the ones above. */
+export const moreNav: NavLink[] = [
+  // Hidden for now: to bring Code back, rename src/pages/_projects.astro to projects.astro and uncomment.
+  // { label: 'Code', href: '/projects' },
+  { label: 'Date ideas', href: '/date-ideas' },
+  { label: 'Lists', es: 'Listas', href: '/lists' },
+  { label: 'Memes', href: '/memes' },
+  { label: 'Travel', href: '/travel' },
+  { label: 'Recommendations', es: 'Recomendaciones', href: '/recommendations' },
+];
+
+/** The EN/ES switch in the menu bar. The Spanish pages still exist at /es/… while it's hidden. */
+export const showLanguageSwitch = false;
+
+/** The words that cycle through the homepage hero. */
 export const roles: Text[] = [
   { en: 'software engineer', es: 'ingeniera' },
   { en: 'lawyer', es: 'abogada' },

@@ -1,5 +1,5 @@
 ---
-import { site, socials, nav } from '@/data/site';
+import { site, socials, nav, moreNav } from '@/data/site';
 import { langOf } from '@/i18n';
 
 const lang = langOf(Astro.url);
@@ -26,7 +26,7 @@ const lang = langOf(Astro.url);
       <div>
         <p class="mono mb-4 text-muted">{lang === 'es' ? 'Páginas' : 'Pages'}</p>
         <ul class="space-y-1.5">
-          {nav.map((l) => <li><a href={l.href} class="link-line">{lang === 'es' ? (l.es ?? l.label) : l.label}</a></li>)}
+          {[...nav, ...moreNav].map((l) => <li><a href={l.href} class="link-line">{lang === 'es' ? (l.es ?? l.label) : l.label}</a></li>)}
           <!-- Hidden for now: Photography (src/pages/_photography.astro) -->
         </ul>
       </div>

@@ -19,12 +19,20 @@ const label = song
   ? `${song.title}${song.artist ? ` by ${song.artist}` : ''}, opens Spotify`
   : (data.title ?? (kind === 'quote' ? data.quote : text) ?? kindLabel[kind]);
 const onMedia = kind === 'photo' || kind === 'video';
+// Phones show three tiles per row with just the picture (or a few words for text and quotes),
+// the date in the corner and a one-line caption underneath. `max-sm:` and `sm:hidden` classes are phone-only.
+// A text post with a title shows the title big and its text as the caption
+const textCaption = kind === 'text' && data.title ? text : undefined;
+const phoneCaption = song ? [song.title, song.artist].filter(Boolean).join(' · ') : onMedia ? (data.title ?? text) : textCaption;
+const href = song ? song.url : `/lately/${post.id}`;
 ---
 
+<div>
+
 <a
-  href={song ? song.url : `/lately/${post.id}`}
+  href={href}
   class:list={[
-    'tile group aspect-square p-5 sm:aspect-[6/5] sm:p-6',
+    'tile group aspect-square p-2 max-sm:rounded-xl sm:aspect-[6/5] sm:p-6',
     kind === 'quote' && '!bg-rose-soft',
     kind === 'video' && !data.poster && '!bg-paper-2',
     kind === 'song' && '!bg-[#121212]',
@@ -41,7 +49,7 @@ const onMedia = kind === 'photo' || kind === 'video';
         alt=""
         width={cover.format === 'svg' ? undefined : 1000}
         widths={cover.format === 'svg' ? undefined : [400, 700, 1000]}
-        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 33vw"
         class="absolute inset-0 size-full object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
       />
     )
@@ -50,6 +58,16 @@ const onMedia = kind === 'photo' || kind === 'video';
     song?.cover && (
       <span class="pointer-events-none absolute inset-0" aria-hidden="true">
         <img src={song.cover} alt="" loading="lazy" decoding="async" class="size-full scale-125 object-cover blur-2xl brightness-[0.45] saturate-150" />
+      </span>
+    )
+  }
+  {
+    song && (
+      <span class="pointer-events-none absolute inset-0 sm:hidden" aria-hidden="true">
+        {song.cover && <img src={song.cover} alt="" loading="lazy" decoding="async" class="size-full object-cover" />}
+        <span class="absolute right-1.5 bottom-1.5 grid size-6 place-items-center rounded-full bg-black/70">
+          <SpotifyLogo class="size-4 text-[#1ed760]" />
+        </span>
       </span>
     )
   }
@@ -68,64 +86,68 @@ const onMedia = kind === 'photo' || kind === 'video';
       />
     )
   }
-  {onMedia && <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" aria-hidden="true" />}
+  {onMedia && <span class="pointer-events-none absolute inset-0 max-sm:hidden bg-gradient-to-t from-ink/55 via-transparent to-transparent" aria-hidden="true" />}
 
-  <span class:list={['relative flex items-center gap-2 text-xs font-medium', song || data.location ? 'justify-between' : 'justify-end', onMedia || song ? 'text-ink' : 'text-muted']}>
+  <span class:list={['relative flex items-center gap-2 text-xs font-medium max-sm:!justify-end max-sm:text-[0.62rem]', song || data.location ? 'justify-between' : 'justify-end', onMedia || song ? 'text-ink' : 'text-muted']}>
     {
       song ? (
-        <span class="flex items-center gap-2 text-sm font-semibold text-white">
+        <span class="flex items-center gap-2 text-sm font-semibold text-white max-sm:hidden">
           <SpotifyLogo class="size-6 text-[#1ed760]" /> Spotify
         </span>
       ) : (
         data.location && (
-          <span class:list={['flex min-w-0 items-center gap-1', onMedia ? 'rounded-full bg-white/85 py-1 pr-2.5 pl-1.5 backdrop-blur-sm' : 'text-rose']}>
+          <span class:list={['flex min-w-0 items-center gap-1 max-sm:hidden', onMedia ? 'rounded-full bg-white/85 py-1 pr-2.5 pl-1.5 backdrop-blur-sm' : 'text-rose']}>
             <PinIcon class="size-3.5 shrink-0 text-rose-glow" />
             <span class="truncate">{data.location}</span>
           </span>
         )
       )
     }
-    <span class:list={['flex shrink-0 items-center gap-2', (onMedia || song) && 'rounded-full bg-white/85 px-2.5 py-1 backdrop-blur-sm']}>
-      {data.photos.length > 1 && <span>1 / {data.photos.length} ·</span>}
+    <span class:list={['flex shrink-0 items-center gap-2', (onMedia || song) && 'rounded-full bg-white/85 px-2.5 py-1 backdrop-blur-sm max-sm:px-1.5 max-sm:py-0.5']}>
+      {data.photos.length > 1 && <span class="max-sm:hidden">1 / {data.photos.length} ·</span>}
       <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
     </span>
   </span>
 
   {
     kind === 'text' && (
+      <span class="relative">
       <span
         class:list={[
-          'relative font-display leading-[1.05] font-light tracking-tight',
+          'font-display leading-[1.05] font-light tracking-tight',
           // Short thoughts get big type so the card doesn't look empty; long ones shrink to fit
+          'line-clamp-5 text-[0.85rem] max-sm:line-clamp-4 max-sm:leading-tight',
           (data.title ?? text).length <= 60
-            ? 'line-clamp-5 text-[clamp(2.2rem,3.4vw,2.9rem)]'
+            ? 'sm:text-[clamp(2.2rem,3.4vw,2.9rem)]'
             : (data.title ?? text).length <= 140
-              ? 'line-clamp-6 text-[clamp(1.8rem,2.6vw,2.2rem)]'
-              : 'line-clamp-6 text-[1.6rem] leading-tight',
+              ? 'sm:line-clamp-6 sm:text-[clamp(1.8rem,2.6vw,2.2rem)]'
+              : 'sm:line-clamp-6 sm:text-[1.6rem] sm:leading-tight',
         ]}
       >
         {data.title ?? text}
+      </span>
+      {textCaption && <span class="mt-3 line-clamp-2 text-sm text-muted max-sm:hidden">{textCaption}</span>}
       </span>
     )
   }
   {
     kind === 'quote' && (
       <span class="relative">
-        <span class="serif-italic line-clamp-5 block text-[1.6rem] leading-tight">“{data.quote}”</span>
-        {data.source && <span class="mt-3 block text-sm text-rose">{data.source}</span>}
+        <span class="serif-italic line-clamp-5 block text-[0.85rem] leading-tight max-sm:line-clamp-4 sm:text-[1.6rem]">“{data.quote}”</span>
+        {data.source && <span class="mt-3 block text-sm text-rose max-sm:hidden">{data.source}</span>}
       </span>
     )
   }
   {
     onMedia && (
-      <span class="relative flex items-end justify-between gap-4 text-white">
-        <span class="min-w-0">
+      <span class="relative flex items-end justify-between gap-4 text-white max-sm:justify-end">
+        <span class="min-w-0 max-sm:hidden">
           {data.title && <span class="block font-display text-[1.75rem] leading-tight font-light tracking-tight">{data.title}</span>}
           {text && <span class:list={['line-clamp-3 block text-[0.95rem] leading-snug drop-shadow-[0_1px_8px_rgb(0_0_0/0.45)]', data.title && 'mt-1.5 text-white/85']}>{text}</span>}
         </span>
         {kind === 'video' && (
-          <span class="grid size-14 shrink-0 place-items-center rounded-full border border-white/60 bg-white/20 shadow-[0_0_24px_rgb(224_85_138/0.45)] backdrop-blur-sm transition-transform duration-500 group-hover:scale-110">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>
+          <span class="grid size-7 shrink-0 place-items-center rounded-full border border-white/60 bg-white/20 shadow-[0_0_24px_rgb(224_85_138/0.45)] backdrop-blur-sm transition-transform duration-500 group-hover:scale-110 sm:size-14">
+            <svg class="size-3 sm:size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>
           </span>
         )}
       </span>
@@ -133,7 +155,7 @@ const onMedia = kind === 'photo' || kind === 'video';
   }
   {
     song && (
-      <span class="relative flex items-end gap-4 text-white sm:gap-5">
+      <span class="relative flex items-end gap-4 text-white max-sm:hidden sm:gap-5">
         {song.cover && (
           <img
             src={song.cover}
@@ -157,6 +179,24 @@ const onMedia = kind === 'photo' || kind === 'video';
     )
   }
 </a>
+<!-- Phones: one line of caption under the tile (the rest shows when it's opened).
+     The tile's label already says this, so screen readers and the Tab key skip it -->
+{
+  phoneCaption && (
+    <a
+      href={href}
+      class="mt-1.5 block truncate px-0.5 text-[0.72rem] leading-snug sm:hidden"
+      data-post={song ? undefined : post.id}
+      target={song ? '_blank' : undefined}
+      rel={song ? 'noopener' : undefined}
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      {phoneCaption}
+    </a>
+  )
+}
+</div>
 
 <script>
   // Video tiles play a silent preview while hovered

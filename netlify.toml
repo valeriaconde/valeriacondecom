@@ -28,6 +28,16 @@
   to = "/es/memes"
   status = 301
 
+# The homepage is the Lately page now
+[[redirects]]
+  from = "/lately"
+  to = "/#lately"
+  status = 301
+[[redirects]]
+  from = "/es/lately"
+  to = "/es/#lately"
+  status = 301
+
 # /intercambio is Spanish only, so the language switch there lands back on it
 [[redirects]]
   from = "/es/intercambio"
