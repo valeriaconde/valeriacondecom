@@ -73,6 +73,11 @@ export const wishLists: { name: string; gifts: { title: string; url?: string; im
         url: 'https://www.farfetch.com/mx/shopping/women/tom-ford-eyewear-bronson-sunglasses-item-19447832.aspx',
         image: 'marisol-tom-ford-bronson.jpg',
       },
+      {
+        title: 'TYMO CURLPRO PLUS',
+        url: 'https://tymobeauty.com/products/tymo-curlpro-plus',
+        image: 'marisol-tymo-curlpro-plus.jpg',
+      },
     ],
   },
   {
@@ -155,6 +160,11 @@ export const wishLists: { name: string; gifts: { title: string; url?: string; im
         title: 'Nano Clear Watch Renewal Kit 2.0',
         url: 'https://www.facebook.com/share/r/1ELSki8ZjE/',
         image: 'oscar-nano-clear.jpg',
+      },
+      {
+        title: 'Arrocera Aroma Housewares ARC-363NG, 6 tazas',
+        url: 'https://www.amazon.com.mx/dp/B00N9N6GOY',
+        image: 'oscar-arrocera-aroma.jpg',
       },
     ],
   },
