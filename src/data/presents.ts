@@ -70,12 +70,6 @@ export const presents: Present[] = [
     price: '$86.40',
   },
   {
-    title: 'iPhone Duo 256GB in Star White, unlocked',
-    url: 'https://www.apple.com/shop/buy-iphone/iphone-duo/7.6-inch-display-256gb-star-white-unlocked',
-    image: 'iphone-duo-star-white.png',
-    price: '$1,999',
-  },
-  {
     title: 'Wilson Marta Dress',
     url: 'https://au.wilson.com/pages/the-marta-dress',
     image: 'wilson-marta-dress.avif',
@@ -166,12 +160,6 @@ export const presents: Present[] = [
     price: '$316',
   },
   {
-    title: 'Longchamp Le Pliage Original pouch in Navy',
-    url: 'https://www.longchamp.com/us/en/products/pouch-34175089P68.html',
-    image: 'longchamp-le-pliage-original-pouch-navy.jpg',
-    price: '$120',
-  },
-  {
     title: 'MAM Originals Atlantis gold liquid earrings that hook around the ears',
     url: 'https://mamoriginals.com/products/gold-liquid-earrings-that-hook-around-the-ears-atlantis-784',
     image: 'mam-atlantis-earrings-worn.jpg',
@@ -214,12 +202,6 @@ export const presents: Present[] = [
     price: '$149.99',
   },
   {
-    title: "Oasis (What's the Story) Morning Glory? vinyl",
-    url: 'https://www.target.com/p/oasis-whats-the-story-morning-glory-vinyl/-/A-1004107038',
-    image: 'oasis-morning-glory-vinyl.jpg',
-    price: '$37.04',
-  },
-  {
     title: "Taylor Swift, Red (Taylor's Version) on vinyl",
     url: 'https://www.amazon.com/dp/B09J99PKDF',
     image: 'red-taylors-version-vinyl.jpg',
@@ -254,12 +236,6 @@ export const presents: Present[] = [
     url: 'https://rainsisters.com/products/fit-and-flare-coat-with-full-circle-skirt-in-black-and-red-raven-red',
     image: 'rainsisters-raven-red-coat.jpg',
     price: '$440',
-  },
-  {
-    title: 'Liene M100 4x6" photo printer with 100 sheets & 3 cartridges',
-    url: 'https://www.amazon.com/dp/B09XHYNHB2',
-    image: 'liene-m100-photo-printer.jpg',
-    price: '$159.99',
   },
   {
     title: 'MAM Originals Amulet gold drop earrings with pearl',
